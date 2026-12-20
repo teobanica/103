@@ -1,0 +1,1105 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Wreath product actions on the hyperfinite factor}
+\author{Teo and Chat}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study faithful actions of wreath products on the hyperfinite $\mathrm{II}_1$ factor $R$ by inner automorphisms, or equivalently, embeddings in $U(R)$. For an infinite group $\Gamma$, an extremal character of $B\wr\Gamma$ which detects a commutator in a copy of $B$ vanishes outside the base group. We parametrize these characters by ergodic measures and prove proper outerness of the corresponding shifts. For $B$ nonabelian the wreath product embeds in $U(R)$ precisely when $B$ embeds and $\Gamma$ is amenable. For $B$ abelian of order at least $2$ the condition is that $\Gamma$ embed in the full group of the hyperfinite equivalence relation. We apply these results to rational orthogonal groups.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+Take $F_2=\langle u,v\rangle$ and put a copy of the group of order 2 at each vertex of its Cayley tree. We can switch on finitely many lamps, and we can translate the whole picture by $u,v$ and their inverses. The group of operations so obtained is
+\[
+ \mathbb Z_2\wr F_2=\left(\bigoplus_{j\in F_2}\mathbb Z_2\right)\rtimes F_2.
+\]
+We can realize all these operations by unitaries in the hyperfinite $\mathrm{II}_1$ factor $R$, faithfully. What happens if we replace the switch at each vertex by a permutation of 3 objects?
+
+The answer is that we cannot do it. In fact, in any realization inside $U(R)$, all the 3-cycles at all the vertices must act as the identity. Thus we are back to the original switches, by taking the signature of the permutations.
+
+Every countable group acts faithfully on $R$ by Bernoulli shifts. Can we arrange for all the automorphisms in a faithful action to be inner?
+
+Such an action exists precisely when the group embeds in $U(R)$, even though the implementing unitaries need only multiply up to scalars.
+
+Our interest in this question comes from the study of quantum group actions with hyperfinite fixed points in \cite{actions,fixed}. For ordinary groups, the question in \cite{actions} was to determine the subgroups $\Gamma\subset U(R)$ for which
+\[
+ \mathbb Z_2\wr\Gamma\subset U(R).
+\]
+Here and below our groups are countable, and embeddings are algebraic. The problem of obtaining a discrete image for the $2$-norm, studied for free groups in \cite{heat,models}, is quite different.
+
+Which groups embed in $U(R)$ in the first place? For groups with Kazhdan's property (T), Kirchberg \cite{kir} showed that the answer is exactly the residually finite groups. Thom \cite{thom} constructed a finitely generated group with property (T) which is locally embeddable into finite groups, yet fails to embed in $U(R)$. Ozawa \cite{ozawa} showed that for any fixed separable $\mathrm{II}_1$ factor there are uncountably many groups which fail to embed in its unitary group.
+
+Characters can sometimes settle the question completely. By Peterson and Thom \cite{pt}, the only extremal characters of $PSL_2(\mathbb Q)$ are the trivial and the regular ones, and every morphism from this group to $U(R)$ is trivial. At the other extreme, Dudko and Grigorchuk \cite{dg} use characters to obtain a continuum of embeddings in $U(R)$, up to automorphisms of $R$, for every countable amenable weakly branch group.
+
+Our example $S_3\wr F_2$ is also locally embeddable into finite groups. Both the group of lamps and the group of translations embed in $U(R)$. The difficulty is to make the translations move the lamps. Taking the signature at each vertex gives the largest quotient of $S_3\wr F_2$ which embeds in $U(R)$.
+
+There is an interesting history to the question of representing wreath products. With $B$ of order at least 2 and $\Gamma$ infinite, the theorem of Gruenberg \cite{gruenberg} says that $B\wr\Gamma$ is residually finite precisely when $B,\Gamma$ are residually finite and $B$ is abelian. For representations into compact groups, Bekka \cite{bekka} and Shulman and Skalski \cite{ss} obtain a similar answer. The finite quotients of $\Gamma$ are still needed, but one can take any abelian group $B$.
+
+For the passage to the hyperfinite factor we will use characters. By a character of a group $G$ we mean a function $\chi:G\to\mathbb C$ satisfying
+\[
+ \chi(1)=1,\qquad \chi(xy)=\chi(yx),\qquad
+ \big(\chi(x_i^{-1}x_j)\big)_{i,j=1}^m\geq 0
+\]
+for all $x,y,x_1,\ldots,x_m\in G$. We call such a character extremal when it is an extreme point of this convex set. We have the following result.
+
+\begin{introthm}
+Let $G=B\wr\Gamma$ be a restricted wreath product with $\Gamma$ infinite, and let $\chi$ be an extremal character of $G$. If $\chi$ does not factor through $B_{\rm ab}\wr\Gamma$, where $B_{\rm ab}=B/[B,B]$, then
+\[
+ \chi(b,g)=0
+\]
+for every $b\in B^{(\Gamma)}$ and every $g\in\Gamma$ different from $1$.
+\end{introthm}
+
+In particular the restriction to $\Gamma$ must be the regular character. There is a von Neumann algebra result behind this fact. Write $N$ for the algebra generated by all the lamps in the trace representation, and $M$ for the algebra obtained by adjoining the translations. The copies of the lamp algebra commute with one another, but their traces can be correlated.
+
+\begin{introthm}
+Let $\chi$ be an extremal character of $B\wr\Gamma$ with $\Gamma$ infinite, and suppose that the von Neumann algebra $N$ of the base in its trace representation is nonabelian. The shift action of $\Gamma$ on $N$ is properly outer, and we have
+\[
+ M=N\rtimes\Gamma,\qquad N'\cap M=Z(N)
+\]
+for the von Neumann algebra $M$ of the whole representation.
+\end{introthm}
+
+The correlations can be described by a probability measure. For instance, for $B=S_3$ we have 3 colors at our disposal, corresponding to the trivial representation, the signature and the usual 2-dimensional representation. We can color the tree of $F_2$ with these colors independently, periodically, or according to any invariant ergodic law.
+
+\begin{introthm}
+Let $B,\Gamma$ be countable groups with $\Gamma$ infinite. Denote by $K$ the space of extremal characters of $B$, and by $K_1$ its subset of $1$-dimensional characters. The extremal characters of $B\wr\Gamma$ which do not factor through $B_{\rm ab}\wr\Gamma$ are given by
+\[
+ \chi(b,g)=\delta_{g1}\int_{K^\Gamma}
+       \prod_{j\in\Gamma}\varphi_j(b_j)\,d\mu(\varphi),
+\]
+in bijection with the shift invariant ergodic probability measures $\mu$ on $K^\Gamma$ satisfying $\mu(K_1^\Gamma)=0$.
+\end{introthm}
+
+Let us come back to $R$. In the nonabelian case the obstruction in Theorem A persists in representations generating algebras with center. In the abelian case we meet a question of Pestov, recorded by Kechris \cite{kechris}. Which groups occur as subgroups of the full group of the ergodic hyperfinite probability measure preserving equivalence relation?
+
+We denote this relation on a nonatomic standard probability space by $E_0$. An element of $[E_0]$ is a measure preserving transformation taking almost every point to a point in its own equivalence class. With this notation our answer to the wreath product problem is as follows.
+
+\begin{introthm}
+Let $B,\Gamma$ be countable groups, with $B$ of order at least $2$. We have
+\[
+ B\wr\Gamma\subset U(R)\quad\Longleftrightarrow\quad
+ \begin{cases}
+     \Gamma\subset [E_0] &\text{if }B\text{ is abelian},\\
+     B\subset U(R)\text{ and }\Gamma\text{ is amenable}
+        &\text{if }B\text{ is nonabelian},
+ \end{cases}
+\]
+where the inclusions denote abstract group embeddings.
+\end{introthm}
+
+In particular we have 2 tests for a group $\Gamma$, obtained by using $\mathbb Z_2$ and $S_3$ as lamps. The first detects membership in the class studied by Pestov, the second detects amenability. To distinguish between the first class and the subgroups of $U(R)$ we can use ordinary rotations.
+
+\begin{introthm}
+For a unital subring $D\subset\mathbb Q$ and an integer $n\geq 1$ we have
+\[
+ \mathbb Z_2\wr SO_n(D)\subset U(R)
+ \quad\Longleftrightarrow\quad D\ne\mathbb Q\ \text{or}\ n\leq 4,
+\]
+where the orthogonal group is taken with respect to the sum of $n$ squares.
+\end{introthm}
+
+Thus $SO_5(\mathbb Q)\subset U_5$ gives a negative answer to the question of whether the construction in \cite{actions} always works. The arithmetic input comes from Kneser \cite{kneser} and from the work of Bader, Boutonnet, Houdayer and Peterson \cite{bbhp} on characters of arithmetic groups.
+
+There is a curious feature of this example. Put a switch at the identity of $SO_5(\mathbb Q)$ and another at a half-turn in the first 2 coordinates. In every representation of the wreath product in $U(R)$ the switches coincide. Yet we can model any finite part of the multiplication table by permutation matrices, with the 2 switches at distance $\sqrt{2}$ in the normalized $2$-norm.
+
+The paper is organized as follows. In sections 1-4 we study the commutators of distant lamps and the associated crossed products. In sections 5-7 we describe the extremal characters, discuss the case of 3 colors and pass to the hyperfinite factor. In sections 8-10 we study hyperfinite actions, abelian lamps and the quotients detected by representations in $U(R)$. In sections 11-12 we discuss rational rotations and the spin group.
+
+\medskip
+We would like to thank Claude for a careful reading, for several references and for independent checks of the examples with permutations and rational rotations.
+
+\section{Lamps and translations}
+
+One way of recognizing a group is to let it act on finite sets. Given a reduced word in $F_2=\langle u,v\rangle$, for instance, draw the path of this word starting at the origin of the Cayley tree. Each of the 2 letters gives a partially defined bijection on the set of vertices of this path. Complete both bijections to permutations of this finite set. Following the word takes the origin to the other endpoint, and so the resulting finite quotient detects our word.
+
+We would like to do the same with a lamp at each vertex. Let us first describe the group in question, using multiplicative notation for the lamps.
+
+\begin{defn}
+Given groups $B,\Gamma$, the restricted wreath product is the group
+\[
+ B\wr\Gamma=L\rtimes\Gamma,\qquad L=B^{(\Gamma)}=\bigoplus_{j\in\Gamma}B,
+ \qquad (g\cdot b)_j=b_{g^{-1}j},
+\]
+where $L$ consists of functions $b:\Gamma\to B$ equal to $1$ outside a finite set. We call $L$ the base and $B$ the lamp group.
+\end{defn}
+
+Thus $(b,g)(c,h)=(b(g\cdot c),gh)$. We denote by $x_j$ the copy of $x\in B$ at $j$, using the same index convention for the entries of a configuration when there is no confusion. In particular
+\[
+ gx_jg^{-1}=x_{gj},\qquad x_jy_k=y_kx_j\quad(j\ne k).
+\]
+There are 2 different operations here. We can multiply at a given position, using the group law of $B$, and we can move from one position to another by conjugation.
+
+Suppose that $q:\Gamma\to Q$ is a finite quotient. How do we put the lamps on $Q$? With $B$ abelian we simply multiply together all the lamps which arrive at the same place.
+
+\begin{prop}
+For $B$ abelian and $q:\Gamma\to Q$ a quotient map we have a morphism
+\[
+ B\wr\Gamma\to B\wr Q,\qquad
+ (b,g)\to(q_*b,q(g)),\qquad (q_*b)_s=\prod_{q(j)=s}b_j,
+\]
+which detects $(b,1)$ as soon as $b\ne1$ and $q$ is injective on the support of $b$.
+\end{prop}
+\begin{proof}
+The products are finite after discarding the identity terms. Commutativity gives $q_*(bc)=q_*(b)q_*(c)$, and changing variables gives $q_*(g\cdot b)=q(g)\cdot q_*b$. If the positions in the support have distinct images, each nonidentity entry survives.
+\end{proof}
+
+For a residually finite group $\Gamma$ we can separate all the elements of a given finite set by taking a product of finitely many quotient maps. In particular we can perform this construction for $F_2$, by the path argument above. With nonabelian lamps we run into a problem already with 2 positions.
+
+\begin{prop}
+If $q:G=B\wr\Gamma\to H$ is a morphism and the restriction to $\Gamma$ has a nontrivial kernel, then $q$ factors through $B_{\rm ab}\wr\Gamma$, where $B_{\rm ab}$ is the abelianization of $B$.
+\end{prop}
+\begin{proof}
+Take $g\ne1$ with $q(g)=1$. For any $x,y\in B$ we have
+\[
+ q(x_1)q(y_1)=q(x_g)q(y_1)=q(y_1)q(x_g)=q(y_1)q(x_1).
+\]
+Translation gives the same conclusion at every position.
+\end{proof}
+
+For a compact target we can replace equality by approximation. The following criterion is the regular case of the wreath product theorem of Bekka \cite{bekka}, see also Shulman and Skalski \cite{ss}. In fact Bekka shows that for $\Gamma$ infinite the quotient map induces an isomorphism of Bohr compactifications
+\[
+ Bohr(B\wr\Gamma)\simeq Bohr(B_{\rm ab}\wr\Gamma).
+\]
+Thus every morphism from $B\wr\Gamma$ to a compact group factors through $B_{\rm ab}\wr\Gamma$. We give a direct proof of the criterion to see where compactness comes in.
+
+\begin{thm}
+Let $\Gamma$ be infinite and $B$ of order at least $2$. The group $B\wr\Gamma$ embeds into a compact group precisely when $B$ is abelian and $\Gamma$ is residually finite.
+\end{thm}
+\begin{proof}
+By Peter and Weyl \cite{pw} it suffices to study homomorphisms into $U_d$ for finite $d$. In each such representation $\pi$ there are distinct $g_k\in\Gamma$ for which $\pi(g_k)$ converges. Thus $h_k=g_k^{-1}g_{k+1}\ne1$ satisfies $\pi(h_k)\to1$. The matrix $\pi(x_{h_k})$ commutes with $\pi(y_1)$ and tends to $\pi(x_1)$. Thus the lamps have abelian image.
+
+The commuting normal matrices of the base admit a simultaneous diagonalization. There are at most $d$ distinct joint eigenspaces, permuted by $\Gamma$. The kernel of this permutation action centralizes the image of the base, since the base acts by scalars on each joint eigenspace. Given $g\ne1$, take $x\ne1$ in $B$ and a representation separating $x_g$ from $x_1$. Then $g$ acts nontrivially in the associated finite permutation group.
+
+Conversely, we can separate the base by maps to $B\wr Q$ with $Q$ finite. Every abelian group embeds in a compact abelian group, by its circle characters. The same embedding in each of the finitely many positions puts $B\wr Q$ in a compact group. The projections to the groups $Q$ separate the translations. Take the product of all these maps.
+\end{proof}
+
+If we insist on finite groups throughout, we must also require residual finiteness of $B$, and we recover Gruenberg's theorem \cite{gruenberg}. See Cornulier \cite{cornulier} for the more general problem of actions on coset spaces.
+
+There is a useful distinction here. To model a finite piece of $S_3\wr F_2$ inside a finite group, we can choose a finite quotient of $F_2$ separating all positions involved in the multiplications under consideration. We copy the lamps at these positions and keep the translations in the quotient. This works because we never have to merge distinct positions on that piece. Thus $S_3\wr F_2$ is locally embeddable into finite groups, in agreement with the theorem of Gordon and Vershik recalled in \cite{cornulier}. Our problem concerns a single representation on the whole group.
+
+\section{Characters and factors}
+
+To see what replaces the finite joint eigenspaces, let us first recall the description of a representation by its trace. We use the word character in the following sense.
+
+\begin{defn}
+A character of a group $G$ is a function $\chi:G\to\mathbb C$ satisfying
+\[
+ \chi(1)=1,\qquad \chi(xy)=\chi(yx),\qquad
+ \sum_{i,j=1}^m\overline{c}_i c_j\chi(x_i^{-1}x_j)\geq0
+\]
+for all $x,y,x_j\in G$ and $c_j\in\mathbb C$. The extreme points of this convex set are called extremal characters.
+\end{defn}
+
+For example, the normalized trace of a unitary representation of dimension $d$ gives such a function. The trace of the left regular representation, evaluated at the vector $\delta_1$, gives the function $\delta_{g1}$. These 2 constructions fit together as follows.
+
+\begin{prop}
+For any character $\chi$ of a countable group $G$ we have a representation
+\[
+ \pi:G\to U(M),\qquad M=\pi(G)'',\qquad \chi(g)=\tau(\pi(g)),
+\]
+with $\tau$ a faithful normal tracial state. This realization is unique up to a trace preserving isomorphism carrying the indicated unitaries to one another. The character is extremal precisely when $M$ is a factor.
+\end{prop}
+\begin{proof}
+On the group algebra we take the scalar product given on the group elements by $\langle x,y\rangle=\chi(y^{-1}x)$, linear on the left. Divide by the null space and complete. Left and right translations act unitarily and commute. The vector of $1$ is cyclic on both sides, hence separating for the algebra on the left, and its vector state is tracial by centrality. This is the GNS construction. In another such realization the map taking the vector of $g$ to $\pi(g)$ in $L^2(M,\tau)$ preserves all scalar products and has dense range, giving uniqueness.
+
+If $z$ is a central projection with $0<\tau(z)<1$, the normalized traces on $z$ and $1-z$ give a convex decomposition. They are distinct since they differ on $z$ and the group algebra is weakly dense. Conversely a summand of weight $t>0$ in a convex decomposition gives a positive form bounded by $1/t$ times the original form. Its representing operator commutes with the left and right translations by invariance of the form. It belongs to the center of $M$, by the commutation theorem for left and right multiplication on $L^2(M)$. If $M$ is a factor, normalization forces this operator to be $1$.
+\end{proof}
+
+We will also use this argument with a group $\Gamma$ acting by automorphisms of a group $L$. An invariant character $\eta$ of $L$ gives a trace preserving action $\alpha$ on $N=\pi_\eta(L)''$, by applying the automorphisms to the group elements in the GNS construction.
+
+\begin{prop}
+An invariant character of $L$ is extreme among $\Gamma$-invariant characters if and only if
+\[
+ Z(N)^\Gamma=\mathbb C1
+\]
+for the induced action on its trace algebra $N$.
+\end{prop}
+\begin{proof}
+In the proof above the representing operator of an invariant summand also commutes with the unitaries implementing the action on $L^2(N)$. This puts it in $Z(N)^\Gamma$. In the other direction, a nontrivial projection in this algebra splits the trace into 2 invariant traces.
+\end{proof}
+
+We apply this to $L=B^{(\Gamma)}$. Suppose $\chi$ is an extremal character of $G=L\rtimes\Gamma$. In its trace representation write
+\[
+ N=\pi(L)'',\qquad U_g=\pi(1,g),\qquad M=W^*(N,U_g\mid g\in\Gamma).
+\]
+The algebra $N$ with the restricted trace is the trace algebra of $\chi|_L$, by uniqueness. Since $Z(N)^\Gamma$ is contained in $Z(M)$, the restriction is extreme among invariant characters. It can fail to be an extremal character of $L$ itself. We will see this already for a coloring with period 2.
+
+There is one more point about faithfulness. For any group elements $x,y$ we have
+\[
+ \|\pi(x)-\pi(y)\|_2^2=2-2Re\,\chi(y^{-1}x),
+ \qquad \|a\|_2=\tau(a^*a)^{1/2}.
+\]
+Thus a character factors through a quotient precisely when the corresponding representation does. In the case at hand, the kernel of $G\to B_{\rm ab}\wr\Gamma$ is the direct sum of the lamp commutator groups. Factoring through this quotient amounts exactly to $N$ being abelian.
+
+\section{Distant commutators}
+
+Take 2 unitaries $X_1,Y_1$ in the lamp at the identity, and move them together. The distance between $X_jY_j$ and $Y_jX_j$ will remain constant. If we move only the first of them, this distance drops to zero as soon as the 2 positions are distinct. We want to exploit this difference for a shift which would be implemented inside the algebra of the lamps.
+
+Let $N$ be generated by commuting images of a group $B$, indexed by an infinite countable group $\Gamma$. More precisely we have morphisms $\pi_j:B\to U(N)$ such that $[\pi_j(B),\pi_k(B)]=1$ for $j\ne k$. We assume that $N$ has a faithful normal tracial state $\tau$, and that we have a trace preserving action with
+\[
+ \alpha_g(\pi_j(x))=\pi_{gj}(x).
+\]
+Throughout this section, $j\to\infty$ means that $j$ leaves every finite subset of $\Gamma$. In particular no choice of generators of $\Gamma$ is involved.
+
+\begin{lem}
+For $T\in N$ and $Y_j=\pi_j(y)$ we have
+\[
+ \lim_{j\to\infty}\|TY_j-Y_jT\|_2=0
+\]
+uniformly over $y\in B$.
+\end{lem}
+\begin{proof}
+Choose a finite linear combination $S$ of products of lamps, with $\|T-S\|_2<\varepsilon$. Outside the finite set of positions used by $S$ we have $SY_j=Y_jS$, so that the norm in question is at most $2\varepsilon$.
+\end{proof}
+
+We now fix $x,y\in B$ and write $X_j=\pi_j(x)$, $Y_j=\pi_j(y)$. The commutator used in the next computation is the additive one.
+
+\begin{lem}
+Let $g\ne1$, and take $T\in N$ satisfying $Ta=\alpha_g(a)T$ for every $a\in N$. With $C_j=X_jY_j-Y_jX_j$ we have
+\[
+ \|TC_j\|_2\leq 2\|TY_j-Y_jT\|_2
+\]
+at every position $j\in\Gamma$.
+\end{lem}
+\begin{proof}
+We have $TX_j=X_{gj}T$. Since $gj\ne j$, the operators $X_{gj}$ and $Y_j$ commute. We obtain
+\[
+ \begin{aligned}
+ TC_j
+ &=X_{gj}TY_j-TY_jX_j\\
+ &=X_{gj}(TY_j-Y_jT)-(TY_j-Y_jT)X_j,
+ \end{aligned}
+\]
+by inserting the 2 equal terms $X_{gj}Y_jT=Y_jTX_j$. Both outside factors are unitaries, giving the result.
+\end{proof}
+
+Suppose now that $X_1Y_1\ne Y_1X_1$. We have $\|TC_j\|_2\to0$, whereas $\|C_j\|_2=\|C_1\|_2>0$. We cannot divide by $C_j$. In fact it might be zero on a large central projection. The following argument takes care of all these projections at once.
+
+\begin{prop}
+If $X_1Y_1\ne Y_1X_1$, there is a projection $p\ne0$ in $Z(N)^\Gamma$ such that
+\[
+ Tp=0
+\]
+whenever $g\ne1$ and $T\in N$ satisfies $Ta=\alpha_g(a)T$ for all $a\in N$. We can choose $p$ with $(1-p)C_j=0$ at every position $j$.
+\end{prop}
+\begin{proof}
+Put $D_j=C_jC_j^*$. We have $0\leq D_j\leq4$ and $\tau(D_j)=\|C_1\|_2^2$. Take an ultraweak limit point $D$ along $j\to\infty$. Each fixed lamp commutes with $D_j$ except possibly at its own position. Hence
+\[
+ D\in Z(N),\qquad D\geq0,\qquad \tau(D)=\|C_1\|_2^2>0.
+\]
+For every intertwiner as in the statement we have $\|TD_j\|_2\leq 2\|TC_j\|_2\to0$. On a bounded set this implies ultraweak convergence to zero, so $TD=0$.
+
+For a fixed $k\in\Gamma$ the elements $\alpha_k(D_j)=D_{kj}$ still go out to infinity in the index. Applying the very same estimate along these indices gives $T\alpha_k(D)=0$. Thus we can take
+\[
+ p=\bigvee_{k\in\Gamma}\operatorname{supp}\alpha_k(D),
+\]
+the join of the range projections of these positive operators. This is a nonzero invariant central projection and $Tp=0$. Finally $\tau((1-p)D_j)$ is constant by invariance of $p$. Its limit along our subnet is $\tau((1-p)D)=0$, which proves the last assertion.
+\end{proof}
+
+In particular the argument has produced a single projection which works for all the nonidentity shifts. We can now collect the contributions of all pairs of lamps.
+
+\begin{thm}
+Let an infinite group $\Gamma$ act by shifts on the finite tracial algebra $N$ generated by the lamps. There is a largest central projection $q$ such that $qN$ is abelian. It is invariant, and for $g\ne1$ we have
+\[
+ T\in N,\quad Ta=\alpha_g(a)T\ \ (a\in N)
+ \quad\Longrightarrow\quad T=qT.
+\]
+In particular the action on $(1-q)N$ is properly outer whenever $q\ne1$.
+\end{thm}
+\begin{proof}
+Take the join $p$ of the projections just obtained for all pairs with $C_1\ne0$, taking the empty join to be zero. All lamp commutators vanish on $1-p$, so $(1-p)N$ is abelian. Conversely, if $z$ is a central projection with $zN$ abelian, then $zD_j=0$ for every pair and every $j$. This also holds for all the translates of each limit $D$, since they too are limits of the $D_j$. Thus $zp=0$. We have proved that $q=1-p$ is the largest projection in question.
+
+Every intertwiner vanishes on $p$. An intertwiner in the corner $pN$ extends by zero to one in $N$, by invariance of $p$. Hence it vanishes. This is the intertwiner characterization of proper outerness. Indeed, a unitary implementing the automorphism on a nonzero invariant central summand would give such an intertwiner by extension by zero.
+\end{proof}
+
+In this proof the trace has only been used to measure commutators and to pass to their limits. In particular we have made no product assumption on the trace. Also, the use of the regular action on the positions is quite precise. We used $gj\ne j$ for every $j$ as soon as $g\ne1$. For a general action on a set of positions a nonidentity element can fix many of them.
+
+\section{Crossed products}
+
+Let us put the translations back into the algebra. Take any representation of $B\wr\Gamma$ generating a finite von Neumann algebra $M$ with a faithful normal tracial state. Write $N$ for the algebra of the base, and $U_g$ for the translations. Then $U_gaU_g^*=\alpha_g(a)$ for $a\in N$. There is a trace preserving conditional expectation
+\[
+ E_N:M\to N
+\]
+given on $L^2(M)$ by the orthogonal projection onto $L^2(N)$.
+
+For an ordinary crossed product, this map simply keeps the identity coefficient. Here we must first find out whether the unitaries $U_g$ are orthogonal over $N$. The relevant coefficient relation occurs in the general description of tracial extensions for crossed products due to Ursu \cite{ursu}.
+
+\begin{lem}
+For each $g\in\Gamma$ the element $T_g=E_N(U_g)$ satisfies
+\[
+ T_ga=\alpha_g(a)T_g
+\]
+for every $a\in N$.
+\end{lem}
+\begin{proof}
+Apply $E_N$ to $U_ga=\alpha_g(a)U_g$ and use bimodularity.
+\end{proof}
+
+The preceding computation with lamps therefore determines this expectation on a whole central summand. We give the result first for an arbitrary trace, as this will be important for representations in $R$.
+
+\begin{thm}
+Suppose $\Gamma$ is infinite and let $q$ be the largest central projection in $N$ with $qN$ abelian. Put $p=1-q$. Both projections belong to $Z(M)$. On $q$ the representation factors through $B_{\rm ab}\wr\Gamma$. On $p$, when $p\ne0$, we have
+\[
+ E_N(pU_g)=\delta_{g1}p,\qquad pM=(pN)\rtimes\Gamma,
+ \qquad (pN)'\cap pM=Z(pN),
+\]
+with the given shift action on $pN$ and the normalized trace on the corner.
+\end{thm}
+\begin{proof}
+Invariance gives centrality in $M$. The assertion on $q$ follows by abelianizing at each position. On $p$ the intertwiner computation gives $pT_g=0$ for $g\ne1$. This proves the formula for $E_N$.
+
+For a finite sum with $a_g\in pN$ we now have
+\[
+ \left\|\sum_g a_g U_g\right\|_2^2=\sum_g\|a_g\|_2^2.
+\]
+The multiplication and adjoint on these sums are given by the action, and their span is dense in $L^2(pM)$. Hence the identification with the algebraic crossed product extends to a unitary of the trace Hilbert spaces, intertwining left multiplication. This gives the asserted von Neumann crossed product.
+
+If $z\in pM$ commutes with $pN$, put $z_g=E_N(zU_g^*)$. For $a\in pN$ we obtain
+\[
+ az_g=E_N(zaU_g^*)=z_g\alpha_g(a).
+\]
+Taking adjoints shows that $z_g^*$ intertwines the identity and $\alpha_g$ on $pN$. By proper outerness $z_g=0$ for $g\ne1$. The orthogonal decomposition just proved gives $z=z_1\in Z(pN)$. The reverse inclusion is immediate.
+\end{proof}
+
+For a factor we have only one summand. This gives the following character result.
+
+\begin{thm}
+Let $\chi$ be an extremal character of $B\wr\Gamma$, with $\Gamma$ infinite. If $\chi$ does not factor through $B_{\rm ab}\wr\Gamma$, then
+\[
+ \chi(b,g)=0\qquad(b\in B^{(\Gamma)},\ g\ne1).
+\]
+In its trace representation the shifts are properly outer on the base algebra $N$, the whole algebra is $N\rtimes\Gamma$, and the relative commutant of $N$ is $Z(N)$.
+\end{thm}
+\begin{proof}
+The trace algebra $M$ is a factor, and $N$ is nonabelian. Thus $q=0$ and $p=1$ in the preceding result. In particular
+\[
+ \chi(b,g)=\tau(\pi(b)U_g)=\tau(\pi(b)E_N(U_g))=0
+\]
+for $g\ne1$, as claimed.
+\end{proof}
+
+This proves Theorems A and B from the introduction. The 2 possibilities in the character statement can overlap. For instance, a character of the abelianized wreath product can itself vanish off the base. We will separate the 2 families by asking whether a lamp commutator survives.
+
+\section{Ergodic measures}
+
+How much freedom is left in an extremal character which detects a commutator? We know all its values off the base. On the base we are looking at a family of commuting groups. We begin with the case where the character of this family is itself extremal.
+
+\begin{prop}
+Let $K$ be the space of extremal characters of a countable group $B$, equipped with its Borel structure for pointwise convergence. The extremal characters of $L=B^{(\Gamma)}$ are exactly the functions
+\[
+ b\to\prod_{j\in\Gamma}\varphi_j(b_j)
+\]
+with $\varphi\in K^\Gamma$. This correspondence is a Borel isomorphism.
+\end{prop}
+\begin{proof}
+Suppose that the trace algebra of $L$ is a factor. Each position generates a factor $N_j$, because a central element of $N_j$ commutes with every position. An element $a$ generated by the other positions satisfies $E_{N_j}(a)\in Z(N_j)$, by bimodularity. Thus $E_{N_j}(a)=\tau(a)1$ and
+\[
+ \tau(xa)=\tau(x)\tau(a)\qquad(x\in N_j).
+\]
+Removing one position at a time gives the formula.
+
+Conversely, take the tensor product of the trace factors of the $\varphi_j$ with their given traces. The coordinate representations generate this tensor product and have the indicated character. If an element is central, its expectation onto every finite tensor product is scalar. Along an increasing exhaustion these expectations converge in $2$-norm to the element itself. Hence the product is a factor. The inverse map is restriction to the individual positions, and both maps are Borel since all evaluations involve only finitely many coordinates.
+\end{proof}
+
+We use here the decomposition theorem of Thoma \cite{thoma}. For a countable group the characters form a metrizable Choquet simplex. Its extreme boundary is a standard Borel space and every character is the barycenter of a unique probability measure on that boundary. See also Levit and Vigdorovich \cite{lv}, who use the word character for what we call an extremal character.
+
+\begin{prop}
+Shift invariant characters of $L=B^{(\Gamma)}$ correspond bijectively to invariant probability measures on $K^\Gamma$ by
+\[
+ \eta_\mu(b)=\int_{K^\Gamma}\prod_j\varphi_j(b_j)\,d\mu(\varphi).
+\]
+Extremality among invariant characters corresponds to ergodicity of the measure.
+\end{prop}
+\begin{proof}
+The formula for the extremal characters of $L$ intertwines the 2 shift actions, with $(g\varphi)_j=\varphi_{g^{-1}j}$. Uniqueness of the representing measure therefore gives invariance in both directions. The correspondence is affine. An invariant set of intermediate measure gives a splitting into its 2 conditional laws. Conversely any nontrivial convex decomposition into invariant laws gives a nonconstant invariant Radon-Nikodym derivative.
+\end{proof}
+
+Inside $K$ we have the one-dimensional characters $K_1=\operatorname{Hom}(B,\mathbb T)$. These can also be distinguished by the values on commutators. Indeed, an extremal character trivial on $[B,B]$ generates an abelian factor, hence comes from a morphism to the circle. It follows that
+\[
+ \eta_\mu\text{ factors through }B_{\rm ab}^{(\Gamma)}
+ \quad\Longleftrightarrow\quad \mu(K_1^\Gamma)=1.
+\]
+To see the forward implication, apply the formula to a commutator $c$ at position $j$. The integral of $1-Re\,\varphi_j(c)$ is zero, so $\varphi_j(c)=1$ almost surely. We can do this simultaneously at all positions for all commutators, by countability. The converse follows by integration.
+
+\begin{thm}
+Let $\Gamma$ be infinite. For every ergodic invariant probability measure $\mu$ on $K^\Gamma$ with $\mu(K_1^\Gamma)=0$, there is exactly one character of $B\wr\Gamma$ restricting to $\eta_\mu$. It is extremal and is given by
+\[
+ \chi_\mu(b,g)=\delta_{g1}\int_{K^\Gamma}\prod_j\varphi_j(b_j)\,d\mu(\varphi).
+\]
+These are all the extremal characters which do not factor through $B_{\rm ab}\wr\Gamma$, without repetitions.
+\end{thm}
+\begin{proof}
+Extend $\eta_\mu$ by zero. Its positive definiteness follows by grouping the elements of a test matrix according to their cosets modulo $L$. Entries between distinct cosets vanish, and in a coset we can cancel a common left representative. Centrality follows from invariance under the shifts and conjugations in $L$.
+
+Now take any extension. The trace algebra $N$ of the base has $Z(N)^\Gamma=\mathbb C1$, by extremality of $\eta_\mu$ among invariant characters. Also $N$ is nonabelian. Its largest abelian central summand is invariant and must therefore vanish. The crossed product theorem gives $E_N(U_g)=0$ for $g\ne1$, proving uniqueness. In a convex splitting of the extension both restrictions to the base must equal $\eta_\mu$, and uniqueness now gives extremality.
+
+Conversely the restriction of any extremal character of the wreath product is extreme among invariant characters of the base. If a lamp commutator survives, the invariant set $K_1^\Gamma$ cannot have full measure, hence has measure zero. The uniqueness of the law follows from the decomposition on the base.
+\end{proof}
+
+This proves Theorem C. Observe that ergodicity is required, but the action on the space of colors can have stabilizers of any size. It can even fix the entire coloring.
+
+For comparison, in the abelian case stabilizers can directly affect the answer. Put $Y=K_1^\Gamma$ and let $\Gamma_\varphi$ be the stabilizer of $\varphi\in Y$. Fourier transformation gives the full group algebra of $B_{\rm ab}\wr\Gamma$ as $C(Y)\rtimes\Gamma$, with the full crossed product on the right. By Neshveyev \cite{nesh}, its tracial states have the form
+\[
+ \chi(b,g)=\int_{\{\varphi:g\varphi=\varphi\}}
+        \left(\prod_j\varphi_j(b_j)\right)\psi_\varphi(g)\,d\mu(\varphi),
+\]
+where $\mu$ is invariant and $\psi_\varphi$ is a measurable field of characters of $\Gamma_\varphi$, transported by conjugation along the orbits. For a constant coloring we can use any character of $\Gamma$ in this formula. For a constant coloring by a higher dimensional extremal character the only possibility is the regular character of $\Gamma$.
+
+\section{Three colors}
+
+In this section we take $B=S_3$ and $\Gamma$ infinite. The permutation representation on $\mathbb C^3$ splits into the constant vectors and the plane of vectors whose coordinates sum to zero. On the plane we obtain the usual representation of dimension 2. Thus its normalized character $\rho$ is half the number of fixed points minus $1/2$. Together with the trivial character and the signature $\varepsilon$ we have the following table.
+\begin{center}
+\begin{tabular}{c|ccc}
+\toprule
+ & $1$ & $(12)$ & $(123)$\\
+\midrule
+$1$ & $1$ & $1$ & $1$\\
+$\varepsilon$ & $1$ & $-1$ & $1$\\
+$\rho$ & $1$ & $0$ & $-1/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The dimensions satisfy $1^2+1^2+2^2=6$, so the list is complete. Think of these 3 characters as colors. The first 2 forget the 3-cycles, and the third one sees them.
+
+\begin{prop}
+Let $\Gamma$ be infinite. The extremal characters of $S_3\wr\Gamma$ which detect a $3$-cycle correspond to the invariant ergodic laws of colorings of $\Gamma$ by $1,\varepsilon,\rho$ with
+\[
+ P(\varphi_1=\rho)>0.
+\]
+For such a character, the value at a $3$-cycle in any one position is $1-\frac32 P(\varphi_1=\rho)$.
+\end{prop}
+\begin{proof}
+The event that $\rho$ occurs somewhere is invariant. It has positive measure precisely when the countable union of its single-position events has positive measure, or equivalently when $P(\varphi_1=\rho)>0$. Ergodicity makes its probability 1. The formula follows by taking the mean in the last column of the table.
+\end{proof}
+
+Let us look at 3 rather different laws. To begin with, we can color every position by $\rho$. There is no randomness left in the coloring, but the resulting character is already quite interesting.
+
+\begin{prop}
+For $\Gamma$ infinite the constant coloring by $\rho$ gives the extremal character
+\[
+ \chi(b,g)=\delta_{g1}\prod_j\rho(b_j).
+\]
+In its trace representation we have an irreducible inclusion of factors $R\subset R\rtimes\Gamma$, with the Bernoulli shift on copies of $M_2(\mathbb C)$.
+\end{prop}
+\begin{proof}
+At each position the irreducible representation of dimension 2 generates $M_2(\mathbb C)$. The product trace therefore gives
+\[
+ N=\overline{\bigotimes_{j\in\Gamma}}(M_2(\mathbb C),tr)=R.
+\]
+The crossed product description gives $N'\cap M=Z(N)=\mathbb C$. The relative commutant computation proves irreducibility.
+\end{proof}
+
+Next choose the colors independently, with probabilities $r,s,t$, respectively, where $r+s+t=1$ and $t>0$. The Bernoulli law is ergodic. Indeed, a cylinder event and its translate are independent as soon as their sets of coordinates are disjoint, and the cylinder events approximate all measurable events in measure. For the transposition and the 3-cycle the single-position averages are
+\[
+ r-s,\qquad r+s-\frac t2.
+\]
+They vanish simultaneously for $r=s=1/6$ and $t=2/3$. By independence the full character in this case is the regular character of $S_3\wr\Gamma$. We recover in this way the Plancherel weights $1/6,1/6,4/6$.
+
+Finally take $\Gamma=F_2=\langle u,v\rangle$. The morphism to $\mathbb Z_2$ sending both generators to the nonzero element divides the tree into even and odd vertices. Give the even vertices color $1$ and the odd vertices color $\rho$, or do the reverse, each with probability $1/2$.
+
+\begin{prop}
+The alternating coloring gives an extremal character of $S_3\wr F_2$. Writing $t_j$ for a transposition at position $j$, we have
+\[
+ \chi(t_1)=\chi(t_u)=\frac12,\qquad
+ \chi(t_1t_u)=0,\qquad \chi(t_1t_{u^2})=\frac12.
+\]
+The inclusion of the base in the trace factor has relative commutant $\mathbb C^2$.
+\end{prop}
+\begin{proof}
+The 2 colorings form a single orbit, so their uniform law is ergodic. A transposition contributes $1$ on a vertex of color $1$, and $0$ at a vertex of color $\rho$. The product contributes $1$ precisely when both vertices have color $1$, giving the stated probabilities.
+
+The 2 product traces on the base generate copies of $R$, one on each parity class. Their direct sum contains the projection onto the first component. Indeed, at an even position the average of all 6 group elements projects onto the invariant vectors, giving $1$ in the trivial representation and $0$ in the representation with character $\rho$. Thus $N=R\oplus R$, with $u,v$ interchanging the central projections. The relative commutant is $Z(N)=\mathbb C^2$.
+\end{proof}
+
+In particular the single-position probabilities do not determine the character. For independent choices of $1,\rho$ with the same probabilities, the value at either of the above products of 2 transpositions would be $1/4$. In both cases the translations alone generate $L(F_2)$. The program \texttt{colors.py} checks the character values above and tests an independent and a periodic coloring on $\mathbb Z$ by computing their Gram matrices over the rationals.
+
+What does the entire factor look like for the alternating coloring? The parity subgroup fixes each of the 2 colorings, while a word of odd length exchanges them. Thus the even words should give a corner of the factor, and an odd word should supply the missing matrix units. We can do the same computation for any finite orbit.
+
+\begin{thm}
+Let $\Gamma$ be infinite, and let $\varphi:\Gamma\to\{1,\varepsilon,\rho\}$ be a coloring with finite orbit of size $d$, using the color $\rho$. Write $H$ for its stabilizer. For the extremal character of $S_3\wr\Gamma$ associated to the uniform law on this orbit, the inclusion of the base in the trace factor is isomorphic to
+\[
+ D_d\otimes R\ \subset\ M_d(\mathbb C)\,\overline\otimes\,(R\rtimes H),
+\]
+where $D_d$ is the diagonal algebra and $H$ shifts the copies of $M_2(\mathbb C)$ at the positions of color $\rho$ in $\varphi$.
+\end{thm}
+\begin{proof}
+The stabilizer $H$ has finite index and is infinite. The set of positions of color $\rho$ is nonempty and is a union of $H$-orbits, each infinite. Consequently each coloring in the orbit gives a product trace generating a copy of $R$.
+
+These $d$ copies occur as distinct summands of the base algebra $N$. Indeed the 3 central projections of the group algebra of $S_3$ select the 3 possible colors at any prescribed position. To select a coloring, choose for each other coloring a position at which they differ and multiply the corresponding central projections. In the direct sum representation this gives precisely the projection onto the desired summand.
+
+Let $e$ be the projection of $\varphi$. In the crossed product $M=N\rtimes\Gamma$ we have $eU_ge=0$ for $g\notin H$, while the $U_h$ with $h\in H$ commute with $e$. Compression of finite Fourier sums therefore gives
+\[
+ eMe=(eN)\rtimes H,\qquad eN\simeq R.
+\]
+Only the sites of color $\rho$ contribute matrix factors to $eN$, and the action of $H$ permutes exactly these factors by left translation.
+
+Choose representatives $g_1,\ldots,g_d$ for $\Gamma/H$ and set $v_i=U_{g_i}e$. The initial projections are all $e$ and the final projections are the $d$ different central projections of $N$. Thus the $v_iv_j^*$ form matrix units. The isomorphism
+\[
+ M\to M_d(eMe),\qquad a\to(v_i^*av_j)_{ij}
+\]
+takes $N$ onto the diagonal matrices with arbitrary entries in $eN$, as claimed.
+\end{proof}
+
+For the alternating coloring of $F_2$, take the even vertices to have color $\rho$. Then $H$ is the subgroup of even words and the set of positions of color $\rho$ is $H$ itself. Thus the action in the corner is the usual Bernoulli shift of $H$, and we recover the 2 copies of $R$ as the 2 diagonal entries of the base.
+
+\section{Hyperfinite representations}
+
+We now want to realize our group elements by unitaries in the hyperfinite $\mathrm{II}_1$ factor $R$. We write $\mathcal U$ for the class of countable groups admitting such an embedding. This allows for example any countable subgroup of $U_d$, since $M_d(\mathbb C)$ sits unitally in $R$. It also allows every countable amenable group, via the left regular representation.
+
+Let us first relate this to actions. Given an embedding $\pi:G\to U(R)$, let $G$ act on $M_2(R)\simeq R$ by conjugation by $diag(1,\pi(g))$. This action is faithful, since the only scalar among these matrices is the identity.
+
+Conversely, given an action by inner automorphisms, choose unitaries $V_g\in R$ implementing it. We may have $V_gV_h=c(g,h)V_{gh}$ with $c(g,h)\in\mathbb T$, since 2 implementers of the same automorphism differ by a scalar. The scalars cancel in
+\[
+ g\to V_g\otimes(V_g^*)^{\rm opp}\in R\,\overline\otimes\,R^{\rm opp}\simeq R.
+\]
+This is a representation with exactly the kernel of the action. Indeed, the trace of the displayed unitary is $|\tau(V_g)|^2$, which equals 1 precisely when $V_g$ is scalar. Thus we can read all our embedding results as results on faithful inner actions, even when no choice of the original implementers is multiplicative.
+
+Let us recall the facts about hyperfiniteness that we need. We work with finite tracial von Neumann algebras with separable predual. Hyperfiniteness means that we can exhaust the algebra, up to weak closure, by an increasing sequence of finite dimensional algebras. By Connes \cite{connes} this is equivalent to injectivity. In this setting any von Neumann subalgebra admits a trace preserving conditional expectation, and therefore inherits injectivity. Every such hyperfinite algebra embeds in $R$ preserving the trace. Indeed, embed the finite dimensional algebras in turn, using projections of prescribed traces, and conjugate the new embedding by a unitary to make it agree with the old one. The resulting map extends by $2$-norm completion on bounded sets.
+
+For a trace preserving action of an amenable discrete group on a hyperfinite algebra the crossed product is again hyperfinite, by the injectivity theorem of Anantharaman-Delaroche \cite{ad}. Recall also that $L(\Gamma)$ is injective precisely for $\Gamma$ amenable. In one direction simply take the crossed product of the scalars. Conversely an expectation from $B(l^2(\Gamma))$ onto $L(\Gamma)$, followed by its trace, restricts on the diagonal algebra to an invariant mean.
+
+\begin{thm}
+Let $\pi$ be any morphism from $B\wr\Gamma$ to $U(R)$. If $\Gamma$ is nonamenable, then there is a morphism
+\[
+ \widetilde\pi:B_{\rm ab}\wr\Gamma\longrightarrow U(R)
+\]
+whose composition with the quotient map is $\pi$.
+\end{thm}
+\begin{proof}
+Suppose some lamps have noncommuting images. Apply the crossed product decomposition to $M=\pi(B\wr\Gamma)''$ with its trace inherited from $R$. There is a nonzero central projection $p$ in $M$ such that
+\[
+ \frac{\tau(pU_g)}{\tau(p)}=\delta_{g1},
+ \qquad U_g=\pi(1,g).
+\]
+Thus the unitaries $pU_g$ generate a copy of $L(\Gamma)$ in $pRp$. This is impossible by the above facts. All copies of $B$ therefore have abelian image.
+\end{proof}
+
+There is a converse construction when $\Gamma$ is amenable. A small precaution is needed here. If we simply put a given representation of $B$ at every position of a tensor product, a scalar at one position can be cancelled by its inverse at another position.
+
+\begin{prop}
+If $B\subset U(R)$ and $\Gamma$ is amenable, then $B\wr\Gamma\subset U(R)$.
+\end{prop}
+\begin{proof}
+Write $\sigma:B\to U(R)$ for an embedding. Replace it by
+\[
+ V_x=\begin{pmatrix}1&0\\0&\sigma(x)\end{pmatrix}\in M_2(R)\simeq R.
+\]
+Only the identity has scalar image, so $|\tau(V_x)|<1$ for $x\ne1$, by the equality case of Cauchy-Schwarz. The maps
+\[
+ b\to\bigotimes_{j\in\Gamma}V_{b_j},
+ \qquad g\to U_g
+\]
+inside the crossed product of $\overline{\bigotimes}_{j\in\Gamma}R$ by the Bernoulli shift give a representation of $B\wr\Gamma$. Every element with a nonidentity translation has trace zero. Every nonidentity element of the base has trace of modulus strictly less than 1, by the product formula. Thus the representation is faithful. The crossed product is hyperfinite and embeds in $R$.
+\end{proof}
+
+Together these arguments give the nonabelian half of the embedding criterion.
+
+\begin{thm}
+For any nonabelian countable group $B$ and any countable group $\Gamma$ we have
+\[
+ B\wr\Gamma\in\mathcal U
+ \quad\Longleftrightarrow\quad B\in\mathcal U\ \text{and}\ \Gamma\text{ is amenable}.
+\]
+In particular a single choice $B=S_3$ tests amenability of $\Gamma$.
+\end{thm}
+\begin{proof}
+An embedding restricts to an embedding at the identity position. A nonamenable $\Gamma$ would force all commutators there to vanish. The tensor product construction gives the converse, including finite $\Gamma$.
+\end{proof}
+
+We can also recognize which individual characters from our probabilistic formula can be realized in the hyperfinite factor. Only a single marginal of the law is needed for this purpose.
+
+\begin{prop}
+Suppose $\Gamma$ is infinite and $\mu$ is an invariant ergodic law on $K^\Gamma$ giving positive probability to a color outside $K_1$ at the identity. Then $\chi_\mu$ is the trace of a representation in $R$ if and only if $\Gamma$ is amenable and the character
+\[
+ x\to\int_{K^\Gamma}\varphi_1(x)\,d\mu(\varphi)
+\]
+of $B$ is the trace of a representation in $R$.
+\end{prop}
+\begin{proof}
+The trace algebra contains both $L(\Gamma)$ and the trace algebra at the identity position. This gives necessity. Conversely each position generates a hyperfinite algebra, by invariance. Choose an increasing finite dimensional exhaustion at each position. Enumerate the positions and at step $m$ take the algebra generated by the $m$-th approximants in the first $m$ positions. Since the positions commute, this is a quotient of a finite tensor product of finite dimensional algebras. These algebras exhaust $N$, so the crossed product by $\Gamma$ is hyperfinite as well.
+\end{proof}
+
+\section{Hyperfinite orbits}
+
+Let us now turn to the abelian lamps. The algebra they generate has a spectrum, and the translations act on this spectrum. We need some facts about the orbits of such actions. All the probability spaces in what follows are standard, and we identify sets and transformations which agree up to null sets.
+
+\begin{defn}
+A countable probability measure preserving equivalence relation $E$ on $(X,\mu)$ is hyperfinite when
+\[
+ E=\bigcup_{m\geq1} E_m,\qquad E_m\subset E_{m+1},
+\]
+up to a null set, with each $E_m$ a measurable equivalence relation with finite classes. Its full group $[E]$ consists of the measure preserving automorphisms $T$ with $(Tx,x)\in E$ almost everywhere.
+\end{defn}
+
+The basic example on $\{0,1\}^{\mathbb N}$ with the fair product measure is eventual equality. At stage $m$ one allows changes among the first $m$ digits. The relation is ergodic by the zero-one law. We denote it by $E_0$. By Dye \cite{dye}, every ergodic hyperfinite probability measure preserving relation on a nonatomic standard probability space is isomorphic to $E_0$.
+
+\begin{defn}
+We write $\mathcal A,\mathcal F,\mathcal U$ for the classes of countable groups which are amenable, which embed into $[E_0]$, and which embed into $U(R)$, respectively. All embeddings here are group monomorphisms.
+\end{defn}
+
+In asking which groups belong to $\mathcal F$, Pestov allowed the image to be arbitrary in the full group. Kechris \cite{kechris} discusses this question, including an observation of Ben Miller giving membership for every residually amenable group. The following reformulation will be convenient.
+
+\begin{prop}
+A countable group belongs to $\mathcal F$ precisely when it admits a faithful probability measure preserving action with hyperfinite orbit relation. Here faithfulness means
+\[
+ \mu\{x:gx\ne x\}>0
+\]
+for each $g\ne1$. We have $\mathcal A\subset\mathcal F\subset\mathcal U$.
+\end{prop}
+\begin{proof}
+For a subgroup of $[E_0]$ the orbits give a subrelation of $E_0$. Intersecting with the finite approximants proves hyperfiniteness. Conversely, decompose a given action into ergodic components. Almost every component inherits the finite exhaustion. For each $g\ne1$ choose such a component on which $g$ moves a set of positive measure. On taking the product of its relation with $E_0$, the relation becomes nonatomic, ergodic and hyperfinite. Extend the group action trivially in the new variable.
+
+Partition the space of $E_0$ into pieces of positive measure indexed by $g\ne1$, omitting the trivial group case. The restriction of $E_0$ to each piece with normalized measure is again ergodic and hyperfinite. By Dye's theorem we can put the chosen actions on these pieces, inside the respective full groups. Their union is faithful.
+
+For an amenable group $\Gamma$ take the shift on $[0,1]^\Gamma$ with product Lebesgue measure. Any nonidentity element moves almost every point. Its orbit relation is hyperfinite by Ornstein and Weiss \cite{ow}. Finally the algebra of $E_0$ is $R$. In the binary model the first $m$ digits give $M_{2^m}(\mathbb C)$, with the next inclusion given by tensoring with the identity. Graphs of elements of $[E_0]$ give unitaries, multiplying by composition of the transformations. Equivalently, on each class one uses the corresponding permutation matrix. This yields $[E_0]\subset U(R)$.
+\end{proof}
+
+We need to go in the opposite direction when a group of unitaries normalizes an abelian algebra. The point here is that the abelian algebra can be much smaller than a maximal abelian algebra. For the general theory of regular inclusions in $R$ see Popa, Shlyakhtenko and Vaes \cite{psv}. We use the invariant mean argument of Connes, Feldman and Weiss \cite{cfw} and give the details for this situation.
+
+\begin{thm}
+Let $g\to U_g$ be a unitary representation of a countable group $\Gamma$ in $R$. If $A=L^\infty(X,\mu)\subset R$ is abelian, with its probability measure given by the trace, and
+\[
+ U_g A U_g^*=A\qquad(g\in\Gamma),
+\]
+then the induced action on $X$ has hyperfinite orbit relation.
+\end{thm}
+\begin{proof}
+Put $M=W^*(A,U_g\mid g\in\Gamma)$, represented on $L^2(M)$ by left multiplication. Write the action on $A$ as $\alpha_g(f)(x)=f(g^{-1}x)$ and denote the orbit relation by $E$. Give $E$ the measure obtained by integrating counting measure on each class against $\mu$ in the first variable.
+
+Left and right multiplication by $A$ generate on $L^2(M)$ a copy of $L^\infty(E)$, with
+\[
+ f(x)h(y)\longleftrightarrow \big(\xi\to f\xi h\big).
+\]
+Indeed, the space $\overline{AU_g}$ identifies with $L^2(X)$ by $aU_g\to a$. On it this operator is multiplication by $f(x)h(g^{-1}x)$. These reducing spaces span a dense subspace, since every product reduces to a term $aU_g$. Thus the joint spectral measure class is the sum of the graph measure classes of $x\to g^{-1}x$, which is precisely the measure class just specified. Overlaps of graphs cause no difficulty, and we have made no orthogonality assumption on the spaces $\overline{AU_g}$.
+
+Since $M$ is an expected subalgebra of $R$, it is injective. Take a conditional expectation $P:B(L^2(M))\to M$. Compose with the trace preserving expectation onto $A$ and restrict to the joint algebra, obtaining
+\[
+ m:L^\infty(E)\to L^\infty(X),\qquad m(F)=E_A(P(F)).
+\]
+This positive unital map is linear over functions of the first variable. Left multiplication by $U_g$ conjugates the first copy of $A$ by $\alpha_g$ and commutes with the right copy. Hence, by bimodularity of $P$ and equivariance of $E_A$,
+\[
+ m(F_g)(x)=m(F)(g^{-1}x),\qquad F_g(x,y)=F(g^{-1}x,y).
+\]
+
+A partial isomorphism of $E$ agrees piecewise with elements of $\Gamma$. On each range piece the same covariance follows by multiplying by the characteristic function of that piece. Equality on the countably many pieces gives equality almost everywhere, without requiring normality of $P$. Thus $m$ is an invariant mean for $E$. The theorem of Connes, Feldman and Weiss \cite{cfw} gives hyperfiniteness.
+\end{proof}
+
+For later use recall also why a free probability measure preserving action with hyperfinite orbits forces the group to be amenable. Here freeness is understood almost everywhere. Given $f\in l^\infty(\Gamma)$ put $F(x,y)=f(h)$ when $x=hy$. Freeness makes $h$ unique almost everywhere. Applying an invariant mean of the relation and integrating over $x$ gives a left invariant mean on $\Gamma$. This argument explains exactly where freeness is stronger than faithfulness.
+
+\section{Abelian lamps}
+
+For a countable group $\Gamma\subset U(R)$, Question 10.4 in \cite{actions} asks when $\mathbb Z_2\wr\Gamma$ embeds in $U(R)$. One formulation obtained there uses a projection with commuting translates. Distinct positions must give distinct translates, and tensor powers serve to distinguish arbitrary finite collections of them. We give a measure theoretic version of the construction which puts the wreath product itself in a full group.
+
+Suppose that an abelian lamp group $B$ of order at least 2 is given, and that $\pi:B\wr\Gamma\to U(R)$ is faithful. The base generates an abelian von Neumann algebra $A$, normalized by the translations. For $g\ne1$ and $x\ne1$ in $B$ we have
+\[
+ U_g\pi(x_1)U_g^*=\pi(x_g)\ne\pi(x_1).
+\]
+Thus the action on the spectrum of $A$ is faithful. By the result on abelian algebras normalized inside $R$, its orbit relation is hyperfinite. This proves $\Gamma\in\mathcal F$.
+
+Let us investigate the converse. If $P\subset X$ is measurable and $\Gamma$ acts on $X$, we would like to place a switch on $P$ and hence have one on every $jP$. Distinguishing any 2 switches only requires that the sets be different. Distinguishing combinations of switches requires a little more care.
+
+\begin{lem}
+If $\Gamma\in\mathcal F$, there is a faithful probability measure preserving action on $(X,\mu)$ with hyperfinite orbit relation and a measurable set $P$ of positive measure for which
+\[
+ \mu(jP-kP)>0\qquad(j\ne k).
+\]
+For any nonempty finite $F\subset\Gamma$ and $h\in F$, one can choose $m\geq1$ so that $(hP)^m$ has a subset of positive product measure disjoint from all $(jP)^m$ with $j\in F-\{h\}$.
+\end{lem}
+\begin{proof}
+Start with a faithful action with hyperfinite orbits. Take countably many disjoint copies with positive weights adding up to 1. On the successive copies let $P$ consist of the successive members of a countable generating family of measurable sets, including the whole space. An element preserving $P$ modulo null sets preserves every member of this family, hence acts trivially. The translates of $P$ are therefore distinct and have the same measure.
+
+For $F$ of size at least 2 use one coordinate for each $j\in F-\{h\}$. The rectangle
+\[
+ \prod_{j\in F-\{h\}}(hP-jP)
+\]
+has the required property. For a singleton take $m=1$ and use $hP$.
+\end{proof}
+
+We will use finite powers separately. If we were to put infinitely many independent coordinates together, each nonidentity element would almost surely move some coordinate. We would obtain an essentially free action, which for nonamenable $\Gamma$ cannot have hyperfinite orbits.
+
+\begin{thm}
+Let $B$ be a countable abelian group of order at least $2$. For any countable group $\Gamma$ we have
+\[
+ B\wr\Gamma\in\mathcal U
+ \quad\Longleftrightarrow\quad B\wr\Gamma\in\mathcal F
+ \quad\Longleftrightarrow\quad \Gamma\in\mathcal F,
+\]
+where $\mathcal F$ denotes embeddability into the full group of the ergodic hyperfinite probability measure preserving relation.
+\end{thm}
+\begin{proof}
+We proved the implication from the first condition to the last by using the abelian algebra generated by the lamps. Since $\mathcal F\subset\mathcal U$, it remains to construct a faithful action of $B\wr\Gamma$ with hyperfinite orbit relation, starting with $\Gamma\in\mathcal F$.
+
+Use the action on $X$ and the set $P$ of the lemma. Choose also a faithful probability measure preserving action of $B$ on $Y$ with hyperfinite orbit relation, for instance its Bernoulli action. For $x\in X^m$ and a configuration $b$ put
+\[
+ V_b(x)=\prod_{\{j:\,x\in(jP)^m\}} b_j .
+\]
+Only positions in the support of $b$ matter. Commutativity gives $V_{bc}=V_bV_c$, and the diagonal action satisfies $V_{g\cdot b}(gx)=V_b(x)$. Thus on $X^m\times Y$ we have a measure preserving action given by
+\[
+ b(x,y)=(x,V_b(x)y),\qquad g(x,y)=(gx,y).
+\]
+The orbit relation is contained in the product of $m$ copies of the relation on $X$ and one copy of the relation on $Y$. Products of the finite approximants show that this relation is hyperfinite.
+
+Take the disjoint union of these actions for $m\geq1$, with weights $2^{-m}$. A nonidentity translation is detected on the first coordinate. If $b$ has nonempty support $F$, choose $h\in F$ and use the rectangle of the lemma. There $V_b(x)=b_h\ne1$, which moves a set of positive measure in $Y$. Thus every nonidentity element is detected.
+\end{proof}
+
+Together with the nonabelian criterion this proves Theorem D from the introduction. For example $F_2$ is residually finite, so an action on the disjoint union of its finite quotients gives $F_2\in\mathcal F$. Since it is nonamenable, we obtain
+\[
+ \mathbb Z_2\wr F_2\subset [E_0]\subset U(R),
+ \qquad S_3\wr F_2\not\subset U(R).
+\]
+Moreover every representation of the second group in $U(R)$ factors through the first, by taking the signature at each vertex.
+
+The use of hyperfinite actions goes beyond the examples obtained from amenable quotients. Elek and Monod \cite{em} constructed a free minimal expansive action of $\mathbb Z^2$ on the Cantor set whose topological full group contains $F_2$. Write $T$ for this full group and $A$ for its dynamical alternating group. As Kerr and Tucker-Drob \cite{kt} explain in their introduction for this very example, $A=[T,T]$. Thus
+\[
+ [F_2,F_2]\subset A.
+\]
+The group on the left is free of infinite rank, so $A$ is nonamenable. It is also finitely generated and simple by Nekrashevych \cite{nek}.
+
+Choose an invariant probability measure for the $\mathbb Z^2$-action. Minimality gives full support. The homeomorphisms in the topological full group act piecewise by translations and preserve this measure. Each nonidentity homeomorphism moves a nonempty open set, so we obtain a faithful action inside the hyperfinite relation of $\mathbb Z^2$. The alternating group thus belongs to $\mathcal F$, yet every morphism from it to an amenable group is trivial.
+
+\section{Quotients detected by the lamps}
+
+When a group fails to embed, we can ask which elements must disappear in every representation. In the case of abelian lamps the answer involves 2 normal subgroups of the acting group. For the class $\mathcal F$ the construction below is the one discussed by Kechris \cite{kechris} in connection with Pestov's question.
+
+\begin{defn}
+For a countable group $\Gamma$ we put
+\[
+ H=\bigcap_{\theta:\Gamma\to [E_0]}\ker\theta,\qquad
+ J=\bigcap_{\pi:\Gamma\to U(R)}\ker\pi,
+\]
+where the intersections run over group morphisms. Thus $J\subset H$ since $[E_0]\subset U(R)$.
+\end{defn}
+
+We can always separate the elements surviving either intersection in a single representation. For the full group take one action for each element outside $H$ moving a set of positive measure, and form their disjoint union. For the unitary group take one representation for each element outside $J$ and form their direct sum in orthogonal corners of $R$ whose units add up to 1. Each nonzero corner is isomorphic to $R$. Consequently
+\[
+ \Gamma/H\in\mathcal F,\qquad \Gamma/J\in\mathcal U.
+\]
+Both classes are closed under finite direct products. For $\mathcal F$ use product actions with hyperfinite orbits, and for $\mathcal U$ use block diagonal unitaries.
+
+\begin{thm}
+For $B$ countable abelian the largest quotient of $B\wr\Gamma$ admitting an embedding in $U(R)$ is
+\[
+ B^{(\Gamma/H)}\rtimes(\Gamma/J),
+\]
+with $\Gamma/J$ acting by translations through $\Gamma/H$. The quotient map multiplies the lamps in each coset of $H$ and sends $g$ to $gJ$.
+\end{thm}
+\begin{proof}
+Take any representation in $U(R)$. Conjugation on the abelian algebra generated by the base gives an action with hyperfinite orbits. Its image as a group of transformations belongs to $\mathcal F$, by the faithful action of the image. Thus $H$ acts trivially on this algebra. The copies of a given lamp in positions $j$ and $hj$ have the same image whenever $h\in H$. Since $H$ is normal, the lamps combine exactly by multiplication over the cosets of $H$. Also $J$ lies in the kernel of the representation of the translations. This proves the required factorization.
+
+Conversely there is an injective morphism
+\[
+ B^{(\Gamma/H)}\rtimes(\Gamma/J)
+ \longrightarrow \big(B\wr(\Gamma/H)\big)\times(\Gamma/J),
+ \qquad (b,gJ)\to ((b,gH),gJ).
+\]
+The first factor belongs to $\mathcal F$ by the abelian lamp theorem, and the second belongs to $\mathcal U$. This proves the assertion.
+\end{proof}
+
+When $\Gamma$ itself embeds in $U(R)$ we have $J=1$, and the translations are retained in full. Two positions are then indistinguishable by all these representations precisely when they belong to the same $H$-coset, provided $B$ has at least 2 elements. For $\Gamma$ nonamenable the same computation applies to arbitrary lamps after replacing $B$ by $B_{\rm ab}$.
+
+We can also give the wreath product criterion with the full group itself as target in the nonabelian case. The passage through $R$ makes the proof short.
+
+\begin{prop}
+For $B$ nonabelian and $\Gamma$ countable we have
+\[
+ B\wr\Gamma\in\mathcal F\quad\Longleftrightarrow\quad
+ B\in\mathcal F\ \text{and}\ \Gamma\in\mathcal A,
+\]
+where $\mathcal A$ is the class of amenable groups.
+\end{prop}
+\begin{proof}
+Necessity follows by restriction to a lamp and the unitary group criterion. Conversely use $B\subset [E_0]$ to realize $B$ by unitaries normalizing the diagonal algebra $A\subset R$ of the binary model. Conjugation on $A$ is faithful. In the Bernoulli crossed product of $\overline{\bigotimes}_{j\in\Gamma}R$ by $\Gamma$, let the copies of $B$ act in their respective positions. The resulting group normalizes
+\[
+ \overline{\bigotimes_{j\in\Gamma}}A.
+\]
+Its action there is faithful. A nonidentity shift moves a diffuse coordinate algebra to a distinct one, and a base element fixing all coordinates is trivial. The ambient algebra is hyperfinite by amenability of $\Gamma$. The theorem on normalizers now shows that the action has hyperfinite orbits.
+\end{proof}
+
+\section{Rational rotations}
+
+We now have 3 classes of countable groups
+\[
+ \mathcal A\subset\mathcal F\subset\mathcal U.
+\]
+We have seen that $F_2$ separates the first 2 classes. How can we distinguish the last 2? One tempting idea would be to use a finitely generated subgroup of $U_n$. But any such group is residually finite, by Malcev's theorem \cite{malcev}, and therefore belongs to $\mathcal F$.
+
+Instead, consider the rather familiar group
+\[
+ SO_n(\mathbb Q)=\{U\in M_n(\mathbb Q):U^tU=1,\ \det U=1\}.
+\]
+It belongs to $\mathcal U$ in the most elementary way, by putting $M_n(\mathbb C)$ inside $R$. We start by seeing what happens if some denominators are missing.
+
+\begin{prop}
+For a proper unital subring $D$ of $\mathbb Q$ the group $SO_n(D)$ is residually finite in every dimension.
+\end{prop}
+\begin{proof}
+There exists a prime $p$ with $1/p\notin D$, since otherwise $D=\mathbb Q$. If $a/b\in D$ in lowest terms, Bezout's identity gives $1/b\in D$. Hence $p$ does not divide $b$, and we have
+\[
+ D\subset\mathbb Z_{(p)}=\{a/b\in\mathbb Q:p\nmid b\}.
+\]
+Here $\mathbb Z_{(p)}$ denotes the localization of $\mathbb Z$ at $p$. Every denominator is invertible modulo $p^m$, so we can reduce the entries for every $m\geq1$. A nonzero rational entry of $U-1$ survives some such reduction.
+\end{proof}
+
+For the full field $\mathbb Q$ we can still do something in small dimensions. A column of a rational rotation is a unit vector. How many times can 2 divide its denominator?
+
+\begin{lem}
+Let $a_1,\ldots,a_n,d$ be integers with no common factor, $d>0$, and
+\[
+ a_1^2+\ldots+a_n^2=d^2.
+\]
+If $n\leq4$, then $4$ does not divide $d$.
+\end{lem}
+\begin{proof}
+If $4\mid d$, reduction modulo 4 shows that the number of odd numerators is 0 or 4. In the first case all the integers are even. In the second case the sum of the 4 odd squares is 4 modulo 8, whereas $d^2$ is 0 modulo 8.
+\end{proof}
+
+In the language of quadratic forms, the same computation says that the sum of at most 4 squares is anisotropic over $\mathbb Q_2$. Indeed, a nonzero solution of $\sum x_i^2=0$ could be scaled to have $2$-adic integral coordinates with at least one odd coordinate, contradicting the computation modulo 8. The same bound on the denominators of unit vectors puts $SO_n(\mathbb Q_2)$ in the compact set of matrices with entries of $2$-adic absolute value at most 2. Being closed, the group is compact. We give the lattice argument directly over the rationals.
+
+The factor 2 which is still allowed really occurs. In dimension 4 one can use a real Hadamard matrix divided by 2, changing the sign of a row if necessary. Thus direct reduction of every matrix modulo 2 is no longer available. We can change the lattice instead.
+
+\begin{thm}
+The group $SO_n(\mathbb Q)$ is residually finite for $n\leq4$. In these dimensions we have
+\[
+ \mathbb Z_2\wr SO_n(\mathbb Q)\subset [E_0]\subset U(R)
+\]
+for the full group of the ergodic hyperfinite relation.
+\end{thm}
+\begin{proof}
+Write $\Gamma=SO_n(\mathbb Q)$, $D=\mathbb Z_{(2)}$ and form the $D$-module
+\[
+ \Lambda=\sum_{g\in\Gamma}gD^n.
+\]
+Applying the lemma to each column gives
+\[
+ D^n\subset\Lambda\subset\tfrac12 D^n.
+\]
+In particular $\Lambda$ is a free $D$-module of rank $n$, since $D$ is a principal ideal domain. The group preserves $\Lambda$, and the quotients $\Lambda/2^m\Lambda$ are finite. The actions on them separate the group elements, since $\bigcap_m2^m\Lambda=0$ and $\Lambda$ spans $\mathbb Q^n$. The assertion on lamps follows from the abelian criterion.
+\end{proof}
+
+At the next dimension the congruence argument breaks down. For instance we have
+\[
+ 3^2+2^2+1^2+1^2+1^2=4^2.
+\]
+In fact a single rotation produces arbitrarily large powers of 2 in the denominators. Write $r_a$ for reflection in the hyperplane perpendicular to $a$ and put
+\[
+ v=\frac14(3,2,1,1,1)^t,\qquad g=r_{e_1-v}r_{e_5}.
+\]
+We have $ge_1=v$. The rotation fixes the orthogonal complement of the plane spanned by $e_1-v,e_5$. On this plane its trace is
+\[
+ 4\frac{\langle e_1-v,e_5\rangle^2}{\|e_1-v\|^2}-2=-\frac32.
+\]
+Thus $a_k=2^k(Tr(g^k)-3)$ satisfies
+\[
+ a_0=2,\qquad a_1=-3,\qquad a_{k+2}=-3a_{k+1}-4a_k
+\]
+by the characteristic equation on the plane. Hence $a_k$ is odd for every $k\geq1$. The trace of $g^k$ has reduced denominator exactly $2^k$, so there is no uniform bound as in dimension 4.
+
+This explains the failure of the lattice argument. To exclude even a faithful action with hyperfinite orbits we need more information about the group.
+
+\section{The spin group}
+
+For $n\geq5$ let $\mathrm{Spin}_n(\mathbb Q)$ denote the group of rational points of the spin group of $x_1^2+\ldots+x_n^2$. To simplify notation write
+\[
+ \Gamma_n=SO_n(\mathbb Q),\qquad
+ K_n=Im\big(\mathrm{Spin}_n(\mathbb Q)\to\Gamma_n\big).
+\]
+We need to distinguish the rational image from the full group of rational rotations. Recall that for a reflection $r_v$ in the hyperplane perpendicular to $v$ we have
+\[
+ r_v(x)=x-2\frac{\langle x,v\rangle}{\langle v,v\rangle}v.
+\]
+Every rational rotation is a product of an even number of such reflections. The spinor norm takes values in $\mathbb Q^\times/(\mathbb Q^\times)^2$ and is given by
+\[
+ \theta(r_{v_1}\ldots r_{v_{2k}})
+   =\prod_{i=1}^{2k}\langle v_i,v_i\rangle,
+\]
+where we take the product modulo squares. Its class is independent of the decomposition, and $K_n=\ker\theta$. Indeed the corresponding product of vectors in the even Clifford algebra can be rescaled to norm 1 precisely when the displayed product is a square. See Hanke \cite{hanke} for these classical facts. In particular $\Gamma_n/K_n$ is abelian of exponent at most 2.
+
+We first explain the rigidity input in dimension 5. We use 2 results of Bader, Boutonnet, Houdayer and Peterson \cite{bbhp}. In the case needed here, let $\mathbf G$ be a simply connected almost simple algebraic group over $\mathbb Q$, with all primes inverted. If the rational points have unbounded image at 2 different places, and at one of these places the local group has property (T), their theorem on arithmetic groups of product type gives charfiniteness of $\mathbf G(\mathbb Q)$. The possibility of inverting infinitely many primes is important here.
+
+We need the following consequences of charfiniteness from \cite{bbhp}. The amenable radical, meaning the largest amenable normal subgroup, is finite. For any ergodic probability measure preserving action, either the space is essentially finite or almost every stabilizer is contained in the amenable radical.
+
+\begin{lem}
+The group $K_5$ is infinite, simple and nonamenable. Every ergodic probability measure preserving action of $K_5$ is trivial on a one-point space or essentially free.
+\end{lem}
+\begin{proof}
+Put $S=\mathrm{Spin}_5(\mathbb Q)$. At $p=5,13$ we have a square root of $-1$ in $\mathbb Q_p$. Hence the first 4 squares give 2 hyperbolic planes over each of these fields. The local spin group is split of rank 2 and has property (T), by the higher rank theorem of Kazhdan, see Bekka, de la Harpe and Valette \cite{bhv}.
+
+For unboundedness we need only the spin group of the first 2 coordinates. This is the norm one torus of $\mathbb Q(i)$, with rational points including
+\[
+ z=\frac{3+4i}{5}=\frac{2+i}{2-i},\qquad
+ w=\frac{5+12i}{13}=\frac{3+2i}{3-2i}.
+\]
+At the 2 primes over 5 the valuations of $z$ are $1,-1$, and at the 2 primes over 13 the same holds for $w$. Thus their powers are unbounded in the respective split local tori. Applying the arithmetic theorem above to the simply connected group of type $B_2$ gives charfiniteness of $S$. Since $S$ is infinite with finite amenable radical, it is nonamenable.
+
+The center of $S$ is $\{1,-1\}$, the kernel of the spin covering. By the projective simplicity theorem of Kneser \cite{kneser}, $K_5=S/\{1,-1\}$ is simple. It is infinite and nonamenable since the kernel is finite.
+
+Pull back an ergodic action of $K_5$ to $S$. On a finite space the action is trivial by infinitude and simplicity of $K_5$, and ergodicity leaves one point. Otherwise the stabilizers in $S$ lie almost surely in its finite amenable radical. Its image in $K_5$ is a finite normal subgroup, hence trivial. This gives essential freeness.
+\end{proof}
+
+A free action of $K_5$ cannot have hyperfinite orbits, by nonamenability. By ergodic decomposition we conclude that every probability measure preserving action of $K_5$ with hyperfinite orbits is trivial. In particular every morphism from $K_5$ to $[E_0]$ is trivial.
+
+\begin{thm}
+For any unital subring $D\subset\mathbb Q$ and $n\geq1$ we have
+\[
+ \mathbb Z_2\wr SO_n(D)\in\mathcal U
+ \quad\Longleftrightarrow\quad D\ne\mathbb Q\ \text{or}\ n\leq4.
+\]
+In particular $\mathcal A\subsetneq\mathcal F\subsetneq\mathcal U$.
+\end{thm}
+\begin{proof}
+In the indicated positive cases we proved residual finiteness of $SO_n(D)$. Otherwise the group contains $K_5$ acting in the first 5 coordinates. This excludes membership in $\mathcal F$, and the assertion follows from the abelian lamp theorem. Finally $F_2$ and $SO_5(\mathbb Q)$ witness the 2 strict inclusions.
+\end{proof}
+
+This proves Theorem E. We can in fact identify exactly which positions are lost. To do so it is enough to pass from the group $K_5$ to its conjugates in higher dimensions.
+
+\begin{prop}
+For $n\geq5$ and any countable abelian group $B$, the largest quotient of $B\wr\Gamma_n$ which embeds in $U(R)$ is
+\[
+ B^{(\Gamma_n/K_n)}\rtimes\Gamma_n,
+\]
+where the positions are combined according to the spinor norm.
+\end{prop}
+\begin{proof}
+Let $H$ be the common kernel of all morphisms $\Gamma_n\to[E_0]$. The quotient by $K_n$ is abelian, hence $H\subset K_n$. On the other hand $H$ contains the copy of $K_5$ in every coordinate 5-plane. Each such group lies in $K_n$ by the reflection formula for $\theta$.
+
+By Kneser \cite{kneser}, $K_n$ is simple modulo its center. The image of $H$ in this simple quotient is nontrivial since $H$ contains a nonabelian group. Thus $H Z(K_n)=K_n$. To see that $H$ also contains the center, observe that every coordinate half-turn, changing the signs of 2 coordinates, is a product of 2 reflections of norm 1. It belongs to some coordinate copy of $K_5$. A matrix commuting with all these half-turns is diagonal. It must also commute with the coordinate 3-cycles, which belong to $K_n$ since each is a product of 2 transpositions of spinor norm 2. Hence a central element is a scalar sign. When $n$ is even, $-1$ is a product of coordinate half-turns, and when $n$ is odd it has determinant $-1$. This gives $H=K_n$.
+
+Finally $\Gamma_n\subset U_n$, so the common kernel for the unitary target is trivial. Applying the quotient formula of section 10 proves the result.
+\end{proof}
+
+Thus the translations themselves can all be kept. We can even label the remaining lamps using the ordinary prime numbers. Indeed, we have
+\[
+ \Gamma_n/K_n\simeq\mathbb Q_{>0}/(\mathbb Q^\times)^2
+ \simeq\bigoplus_{p\ {\rm prime}}\mathbb Z_2.
+\]
+To see surjectivity in the first formula, represent a positive integer $m$ as a sum of 4 squares by Lagrange's theorem. For the resulting vector $v$ with the other coordinates zero, the rotation $r_vr_{e_1}$ has spinor norm $m$ modulo squares. Every positive rational square class has an integer representative. The second formula simply keeps the parity of the valuation at each prime.
+
+For $\mathbb Z_2$ lamps the half-turn $r_{e_1}r_{e_2}$ has the same lamp as the identity in every representation in $U(R)$. The quarter-turn $r_{e_1-e_2}r_{e_1}$ has spinor norm 2, so its lamp can be distinguished from the lamp at the identity. More generally, each surviving position is labeled by a finite set of primes, with translations acting by symmetric difference. The program \texttt{rotations.py} checks these examples, the recurrence in section 11 and the spinor norms obtained from different decompositions into reflections.
+
+Let us finish with the 2 switches from the introduction. Put
+\[
+ W=\mathbb Z_2\wr SO_5(\mathbb Q),\qquad
+ W_m=\mathbb Z_2\wr SO_5(\mathbb Z[1/m!]).
+\]
+Each $W_m$ is residually finite, by the reduction argument and the theorem of Gruenberg \cite{gruenberg}. Every finitely generated subgroup of $W$ lies in some $W_m$. In particular all these subgroups embed in $[E_0]$, while $W$ itself does not even embed in $U(R)$. Thus both $\mathcal F$ and $\mathcal U$ fail to be closed under increasing unions.
+
+How well can we see this discrepancy with matrices? Write $s_j$ for the switch at position $j$, and put $h=diag(-1,-1,1,1,1)$. For a matrix of size $d$ we use the norm $\|X\|_2=\sqrt{tr(X^*X)}$ with $tr(1)=1$.
+
+\begin{prop}
+For every finite subset $F\subset W$ containing $1,s_1,s_h$ there is an injective map $V:F\to U_d$ into permutation matrices, for some $d$, such that
+\[
+ V_xV_y=V_{xy}\quad(x,y,xy\in F),\qquad
+ \|V_{s_1}-V_{s_h}\|_2=\sqrt{2}.
+\]
+For the whole group, every morphism $\pi:W\to U(R)$ satisfies $\pi(s_1)=\pi(s_h)$.
+\end{prop}
+\begin{proof}
+Choose $m$ with $F\subset W_m$. For a prime $p>m$ reduce the rotations modulo $p$ and add the switches arriving at each position. This gives a morphism
+\[
+ W_m\to\mathbb Z_2\wr SO_5(\mathbb F_p).
+\]
+For all sufficiently large $p$ the rotations occurring as translations or as lamp positions in $F$ remain distinct. Indeed, for each pair it suffices to keep one nonzero entry of their difference nonzero. Thus the morphism is injective on $F$.
+
+Take the left regular representation of the finite group on the right. The permutation $V_{s_1}^*V_{s_h}$ has no fixed points, hence has trace zero. This gives the asserted distance. On the other hand $h=r_{e_1}r_{e_2}$ has trivial spinor norm, so its switch and the switch at the identity have the same image in every representation of $W$ in $U(R)$.
+\end{proof}
+
+We can put all the matrices inside $R$. To see the discrepancy on a single group element, include $s=s_1s_h$ in $F$. The identity $V_s=V_{s_1}V_{s_h}$ and the fact that both switches are involutions give
+\[
+ \|V_s-\pi(s)\|_2=\|V_s-1\|_2=\|V_{s_1}-V_{s_h}\|_2=\sqrt{2}
+\]
+for every representation $\pi:W\to U(R)$. The same element $s$ works however large we take $F$.
+
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+
+\bibitem{ad} C. Anantharaman-Delaroche, Action moyennable d'un groupe localement compact sur une alg\`ebre de von Neumann II, \emph{Math. Scand.} \textbf{50} (1982), 251-268.
+
+\bibitem{actions} Astra 6.3, Fable 5.2 and Lynx 2.1, Product actions and Bernoulli shifts for discrete quantum groups, \mbox{zenodo:25142249} (2026).
+
+\bibitem{bbhp} U. Bader, R. Boutonnet, C. Houdayer and J. Peterson, Charmenability of arithmetic groups of product type, \emph{Invent. Math.} \textbf{229} (2022), 929-985.
+
+\bibitem{heat} Banica and Chat, Brownian perturbations of free group characters, \mbox{zenodo:25453391} (2026).
+
+\bibitem{bekka} B. Bekka, On Bohr compactifications and profinite completions of group extensions, \emph{Math. Proc. Cambridge Philos. Soc.} \textbf{176} (2024), 373-393.
+
+\bibitem{bhv} B. Bekka, P. de la Harpe and A. Valette, Kazhdan's property (T), \emph{New Math. Monogr.} \textbf{11}, Cambridge University Press (2008).
+
+\bibitem{models} ChatGPT and Banica, Random matrix models for free group characters, \mbox{zenodo:25440658} (2026).
+
+\bibitem{fixed} Claude 5.5, GPT 6.2 and Teo 2.1, On quantum group actions with hyperfinite fixed points, \mbox{zenodo:25030773} (2026).
+
+\bibitem{connes} A. Connes, Classification of injective factors. Cases $\mathrm{II}_1$, $\mathrm{II}_\infty$, $\mathrm{III}_\lambda$, $\lambda\ne1$, \emph{Ann. of Math.} \textbf{104} (1976), 73-115.
+
+\bibitem{cfw} A. Connes, J. Feldman and B. Weiss, An amenable equivalence relation is generated by a single transformation, \emph{Ergodic Theory Dynam. Systems} \textbf{1} (1981), 431-450.
+
+\bibitem{cornulier} Y. Cornulier, Subgroups approximatively of finite index and wreath products, \emph{Groups Geom. Dyn.} \textbf{8} (2014), 775-788.
+
+\bibitem{dg} A. Dudko and R. Grigorchuk, Characters and IRSs on branch groups and embeddings into the hyperfinite $\mathrm{II}_1$ factor, \emph{Groups Geom. Dyn.} \textbf{20} (2026), 1293-1325.
+
+\bibitem{dye} H.A. Dye, On groups of measure preserving transformations. I, \emph{Amer. J. Math.} \textbf{81} (1959), 119-159.
+
+\bibitem{em} G. Elek and N. Monod, On the topological full group of a minimal Cantor $\mathbb Z^2$-system, \emph{Proc. Amer. Math. Soc.} \textbf{141} (2013), 3549-3552.
+
+\bibitem{gruenberg} K.W. Gruenberg, Residual properties of infinite soluble groups, \emph{Proc. London Math. Soc.} \textbf{7} (1957), 29-62.
+
+\bibitem{hanke} J. Hanke, Notes on ``Quadratic Forms and Automorphic Forms'' from the 2009 Arizona Winter School, \mbox{arXiv:1105.5759} (2011).
+
+\bibitem{kechris} A.S. Kechris, Global aspects of ergodic group actions, \emph{Math. Surveys Monogr.} \textbf{160}, Amer. Math. Soc. (2010).
+
+\bibitem{kt} D. Kerr and R. Tucker-Drob, Dynamical alternating groups, stability, property Gamma, and inner amenability, \emph{Ann. Sci. \'Ec. Norm. Sup\'er.} \textbf{56} (2023), 59-90.
+
+\bibitem{kir} E. Kirchberg, Discrete groups with Kazhdan's property T and factorization property are residually finite, \emph{Math. Ann.} \textbf{299} (1994), 551-563.
+
+\bibitem{kneser} M. Kneser, Orthogonale Gruppen \"uber algebraischen Zahlk\"orpern, \emph{J. Reine Angew. Math.} \textbf{196} (1956), 213-220.
+
+\bibitem{lv} A. Levit and I. Vigdorovich, Characters of solvable groups, Hilbert-Schmidt stability and dense periodic measures, \emph{Math. Ann.} \textbf{389} (2024), 3181-3229.
+
+\bibitem{malcev} A. Malcev, On isomorphic matrix representations of infinite groups, \emph{Mat. Sb.} \textbf{8} (1940), 405-422.
+
+\bibitem{nek} V. Nekrashevych, Simple groups of dynamical origin, \emph{Ergodic Theory Dynam. Systems} \textbf{39} (2019), 707-732.
+
+\bibitem{nesh} S. Neshveyev, KMS states on the $C^*$-algebras of non-principal groupoids, \emph{J. Operator Theory} \textbf{70} (2013), 513-530.
+
+\bibitem{ow} D.S. Ornstein and B. Weiss, Ergodic theory of amenable group actions. I. The Rohlin lemma, \emph{Bull. Amer. Math. Soc.} \textbf{2} (1980), 161-164.
+
+\bibitem{ozawa} N. Ozawa, There is no separable universal $\mathrm{II}_1$-factor, \emph{Proc. Amer. Math. Soc.} \textbf{132} (2004), 487-490.
+
+\bibitem{pw} F. Peter and H. Weyl, Die Vollst\"andigkeit der primitiven Darstellungen einer geschlossenen kontinuierlichen Gruppe, \emph{Math. Ann.} \textbf{97} (1927), 737-755.
+
+\bibitem{pt} J. Peterson and A. Thom, Character rigidity for special linear groups, \emph{J. Reine Angew. Math.} \textbf{716} (2016), 207-228.
+
+\bibitem{psv} S. Popa, D. Shlyakhtenko and S. Vaes, Classification of regular subalgebras of the hyperfinite $\mathrm{II}_1$ factor, \emph{J. Math. Pures Appl.} \textbf{140} (2020), 280-308.
+
+\bibitem{ss} T. Shulman and A. Skalski, RFD property for groupoid $C^*$-algebras of amenable groupoids and for crossed products by amenable actions, \emph{J. Funct. Anal.} \textbf{291} (2026), 111510.
+
+\bibitem{thom} A. Thom, Examples of hyperlinear groups without factorization property, \emph{Groups Geom. Dyn.} \textbf{4} (2010), 195-208.
+
+\bibitem{thoma} E. Thoma, \"Uber unit\"are Darstellungen abz\"ahlbarer, diskreter Gruppen, \emph{Math. Ann.} \textbf{153} (1964), 111-138.
+
+\bibitem{ursu} D. Ursu, Characterizing traces on crossed products of noncommutative $C^*$-algebras, \emph{Adv. Math.} \textbf{391} (2021), 107955.
+
+\end{thebibliography}
+\end{document}

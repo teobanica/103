@@ -1,0 +1,33 @@
+Lemma 11.2: primitive solutions with 4 | d, d <= 24
+  n=2: 0 found
+  n=3: 0 found
+  n=4: 0 found
+  n=5: 108 found, e.g. ((1, 1, 1, 2, 3), 4)
+  n=2: residues mod 8 with an odd entry and sum of squares = 0 (8): 0
+  n=3: residues mod 8 with an odd entry and sum of squares = 0 (8): 0
+  n=4: residues mod 8 with an odd entry and sum of squares = 0 (8): 0
+  n=5: residues mod 8 with an odd entry and sum of squares = 0 (8): 2560
+Theorem 11.3: minimal 2-adic valuation of entries of random rational rotations
+  n=3: 0
+  n=4: -1
+  n=5: -13
+  dimension 5 example: first column of g = [3/4, 1/2, 1/4, 1/4, 1/4]  det = 1
+  exact denominator of Tr(g^k) = 2^k for k = 1,...,20
+    product of 1 factors (g and random rotations): minimal 2-adic valuation -2
+    product of 2 factors (g and random rotations): minimal 2-adic valuation -3
+    product of 3 factors (g and random rotations): minimal 2-adic valuation -4
+    product of 4 factors (g and random rotations): minimal 2-adic valuation -5
+    product of 5 factors (g and random rotations): minimal 2-adic valuation -6
+spinor norm comparison: 3 decompositions of random rotations
+  n=5: 12/12 agree
+  n=6: 12/12 agree
+  half-turn: [-1, -1, 1, 1, 1]  theta = 1
+  quarter-turn: e1 -> [0, -1, 0, 0, 0]  theta = 2
+  3-cycle: theta = 1
+  theta(r_v r_e1) for m = 1..30, v a sum of 4 squares representation:
+    [1, 2, 3, 1, 5, 6, 7, 2, 1, 10, 11, 3, 13, 14, 15, 1, 17, 2, 19, 5, 21, 22, 23, 6, 1, 26, 3, 7, 29, 30]
+   squarefree parts of m: [1, 2, 3, 1, 5, 6, 7, 2, 1, 10, 11, 3, 13, 14, 15, 1, 17, 2, 19, 5, 21, 22, 23, 6, 1, 26, 3, 7, 29, 30]
+square roots of -1: {5: 2, 13: 5}
+z = (2+i)/(2-i): True   w = (3+2i)/(3-2i): True
+|z| = |w| = 1: True True
+Prop 12.4 on Z_2 wr Z_4: 64 regular permutations, squared switch distance = 2

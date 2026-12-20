@@ -1,0 +1,14 @@
+character table (1, transposition, 3-cycle):
+  1    1 1 1
+  eps  1 -1 1
+  rho  1 0 -1/2
+  Plancherel sum d^2/|G| = 1
+Bernoulli(1/6,1/6,2/3) average on S_3: ['0', '1']  value at identity: 1
+Prop 6.1: 3-cycle value 1 - 3q/2 confirmed
+alternating coloring (Prop 6.3): chi(t_0) = 1/2  chi(t_1) = 1/2  chi(t_0 t_1) = 0  chi(t_0 t_2) = 1/2
+Theorem 5.3, Bernoulli(0.2,0.3,0.5): central on the sample, 70x70 Gram matrix PSD, rank 55
+Theorem 5.3, alternating: central on the sample, 70x70 Gram matrix PSD, rank 54
+Prop 7.2, S_3 wr Z_2: 72 elements, padded kernel size 1
+Prop 7.2, S_3 wr Z_3: 648 elements, padded kernel size 1
+Z_2 wr Z_2 with scalar lamps: kernel size 2
+Prop 7.2, S_2 wr Z_2: 8 elements, padded kernel size 1
