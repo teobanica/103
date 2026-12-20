@@ -1,8 +1,6 @@
 {
   "title": "Wreath product actions on the hyperfinite factor",
-  "description": "We determine when a restricted wreath product of countable groups acts faithfully by inner automorphisms of the hyperfinite II_1 factor R. Equivalently, we determine when it embeds in U(R). For a nonabelian lamp group, this holds precisely when the lamp group embeds in U(R) and the translation group is amenable. For an abelian lamp group of order at least 2, the translation group must embed in the full group of the ergodic hyperfinite probability measure preserving equivalence relation, and this condition suffices. For an infinite translation group, we classify the extremal characters that detect a lamp commutator by invariant ergodic measures and prove proper outerness of the corresponding shifts. As an application, the wreath product of the group of order 2 with SO_n(Q) embeds in U(R) exactly in dimensions at most 4. In dimension 5, finite permutation models can distinguish two fixed switches that every representation of the whole group in U(R) identifies. This rele
-    
-  
+  "description": "We characterize the wreath products that act faithfully by inner automorphisms of the hyperfinite factor and apply the criterion to rational rotations. Includes the 26-page preprint, LaTeX source and Python checks.",
   "upload_type": "publication",
   "publication_type": "preprint",
   "creators": [
@@ -18,13 +16,7 @@
   "keywords": [
     "wreath products",
     "hyperfinite factor",
-    "inner automorphisms",
     "extremal characters",
-    "Bernoulli shifts",
-    "crossed products",
-    "amenability",
-    "hyperfinite equivalence relations",
-    "rational orthogonal groups",
-    "spinor norm"
+    "operator algebras"
   ]
 }
